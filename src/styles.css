@@ -1,0 +1,181 @@
+@import "tailwindcss" source(none);
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-obsidian: var(--obsidian);
+  --color-carbon: var(--carbon);
+  --color-graphite: var(--graphite);
+  --color-titanium: var(--titanium);
+  --color-stone: var(--stone);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-gold: var(--gold);
+  --color-champagne: var(--champagne);
+  --color-pearl: var(--pearl);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+}
+
+:root {
+  /* Brand palette — QUANTCO Identity System */
+  --obsidian: oklch(0.14 0.012 260);   /* #0A0D14 */
+  --carbon: oklch(0.19 0.012 260);     /* #141821 */
+  --graphite: oklch(0.27 0.008 260);   /* #23262E */
+  --titanium: oklch(0.68 0.005 260);   /* #9EA3AA */
+  --stone: oklch(0.95 0.002 260);      /* #F2F2F2 */
+  --champagne: oklch(0.78 0.045 80);   /* #C8B89A */
+  --navy: var(--carbon);
+  --navy-soft: var(--graphite);
+  --gold: var(--champagne);
+  --pearl: var(--stone);
+
+  --background: var(--obsidian);
+  --foreground: var(--pearl);
+  --card: var(--navy);
+  --card-foreground: var(--pearl);
+  --popover: var(--navy);
+  --popover-foreground: var(--pearl);
+  --primary: var(--gold);
+  --primary-foreground: var(--obsidian);
+  --secondary: var(--navy-soft);
+  --secondary-foreground: var(--pearl);
+  --muted: oklch(0.22 0.025 265);
+  --muted-foreground: oklch(0.65 0.015 80);
+  --accent: var(--champagne);
+  --accent-foreground: var(--obsidian);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: var(--pearl);
+  --border: oklch(0.3 0.02 80 / 0.18);
+  --input: oklch(0.3 0.02 80 / 0.25);
+  --ring: var(--gold);
+  --radius: 0.125rem;
+
+  --sidebar: var(--navy);
+  --sidebar-foreground: var(--pearl);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--obsidian);
+  --sidebar-accent: var(--navy-soft);
+  --sidebar-accent-foreground: var(--pearl);
+  --sidebar-border: oklch(0.3 0.02 80 / 0.18);
+  --sidebar-ring: var(--gold);
+
+  --chart-1: var(--gold);
+  --chart-2: var(--champagne);
+  --chart-3: oklch(0.4 0.04 265);
+  --chart-4: var(--pearl);
+  --chart-5: var(--navy-soft);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--obsidian);
+  }
+}
+
+@layer utilities {
+  .font-serif { font-family: var(--font-serif); }
+  .font-sans { font-family: var(--font-sans); }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 0.7rem;
+    color: var(--champagne);
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .architectural-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.78 0.09 82 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.78 0.09 82 / 0.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .vignette {
+    background: radial-gradient(ellipse at center, transparent 0%, var(--obsidian) 85%);
+  }
+
+  .text-balance { text-wrap: balance; }
+
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 100%; height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .link-underline:hover::after { transform: scaleX(1); transform-origin: left center; }
+}
